@@ -1,115 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa Tap 🎅</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#091426">
+<title>Santa Tap — Winter Kingdom</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#64202b,#10152c 75%);color:white;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:22px 16px}
-h1{color:#ffd56a;margin:8px}
-.sub{color:#e6c9a1}
-.panel{max-width:430px;margin:18px auto;background:#ffffff12;border:1px solid #ffffff25;border-radius:22px;padding:18px}
-.coins{font-size:34px;font-weight:bold;color:#ffd56a}
-.stats{display:flex;justify-content:space-around;margin:18px 0}
-.stat{font-size:14px;color:#f5d9c0}
-.stat b{display:block;font-size:21px;color:white;margin-top:5px}
-.santa{font-size:125px;cursor:pointer;display:inline-block;filter:drop-shadow(0 8px 15px #0008);transition:.12s;user-select:none}
-.santa:active{transform:scale(.88) rotate(-8deg)}
-.tap{font-size:13px;color:#ffd56a;margin-top:5px}
-button{border:0;border-radius:13px;padding:13px 18px;background:#bd2737;color:white;font-weight:bold;font-size:15px;margin:5px}
-button:active{transform:scale(.96)}
-.bar{height:12px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:10px 0}
-.fill{height:100%;background:linear-gradient(90deg,#e5a735,#ffe38a);width:100%}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap}
-.tabs button{background:#26304b}
-.small{font-size:13px;color:#c9c9d8}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{--gold:#ffd36a;--gold2:#f6a928;--red:#e63d4d;--navy:#091426;--panel:#12243d;--muted:#9bb0c9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#713044 0,#18253e 42%,#081323 100%);color:#fff;font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:37px 43px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 430px}}
+.app{max-width:480px;margin:auto;padding:18px 16px 104px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#ffdf8a,#c47b21);display:grid;place-items:center;font-size:25px;box-shadow:0 6px 22px #f3ad3b55}
+.brand-name{font:800 18px Outfit,sans-serif;letter-spacing:1.5px}
+.brand-sub{font-size:9px;color:#b7c6d8;letter-spacing:2px;margin-top:2px}
+.pill{border:1px solid #ffffff22;background:#ffffff0d;border-radius:30px;padding:9px 12px;font-size:11px;color:#dbe6f2}
+.hero{text-align:center;position:relative;padding:10px 0 4px}
+.season{font-size:10px;letter-spacing:3px;color:#ffd78a;font-weight:800}
+h1{font:800 29px Outfit,sans-serif;margin:7px 0 3px;letter-spacing:.3px}
+.subtitle{font-size:12px;color:#b9c8d9}
+.balance-card{margin:22px 0 14px;padding:17px 18px 14px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(135deg,#ffffff16,#ffffff06);box-shadow:0 14px 40px #0004,inset 0 1px #ffffff14;backdrop-filter:blur(12px)}
+.balance-label{font-size:10px;letter-spacing:2px;color:#b6c8dc;font-weight:800}
+.balance-line{display:flex;align-items:center;justify-content:center;gap:9px;margin:5px 0 14px}
+.coin-icon{font-size:27px;filter:drop-shadow(0 3px 6px #ffbd3b66)}
+#coins{font:800 34px Outfit,sans-serif;color:#ffdc82;letter-spacing:.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff15;padding-top:13px}
+.stat{font-size:10px;color:#aebfd2;letter-spacing:1px}
+.stat strong{display:block;font:700 19px Outfit,sans-serif;color:white;margin-top:4px;letter-spacing:0}
+.stat:not(:last-child){border-right:1px solid #ffffff16}
+.arena{position:relative;margin:14px 0 15px;border-radius:27px;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#294d70 0,#142b49 42%,#101d34 78%);border:1px solid #ffffff20;box-shadow:inset 0 0 50px #0005,0 15px 35px #0004}
+.arena:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#f5bf5b13;filter:blur(24px);left:50%;top:36px;transform:translateX(-50%)}
+.moon{position:absolute;right:34px;top:27px;font-size:36px;filter:drop-shadow(0 0 18px #ffe5a0aa)}
+.tree{position:absolute;bottom:27px;font-size:48px;filter:drop-shadow(0 7px 8px #0008)}
+.tree.left{left:13px}.tree.right{right:13px}
+.snowground{position:absolute;bottom:-29px;left:-10%;width:120%;height:90px;background:linear-gradient(#eaf5ff,#9fbad1);border-radius:50% 50% 0 0;opacity:.95}
+.santa-wrap{position:absolute;z-index:2;left:50%;top:43%;transform:translate(-50%,-50%);width:220px;height:220px;display:grid;place-items:center}
+.santa{font-size:150px;line-height:1;cursor:pointer;user-select:none;filter:drop-shadow(0 12px 16px #0009);animation:float 2.8s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.santa.hit{animation:hit .22s ease-out}
+@keyframes hit{0%{transform:scale(1) rotate(0)}45%{transform:scale(.88) rotate(-9deg)}100%{transform:scale(1.08) rotate(5deg)}}
+.tap-hint{position:absolute;z-index:3;bottom:42px;left:0;right:0;text-align:center;font-size:11px;font-weight:800;letter-spacing:1.4px;color:#ffe3a1;text-shadow:0 2px 8px #000}
+.tap-hint span{display:block;font-size:10px;font-weight:500;letter-spacing:0;color:#c3d4e7;margin-top:5px}
+.floatcoin{position:absolute;z-index:5;color:#ffe28b;font:800 19px Outfit;pointer-events:none;animation:rise .75s ease-out forwards;text-shadow:0 2px 9px #000}
+@keyframes rise{to{transform:translateY(-90px) scale(1.3);opacity:0}}
+.energy-card{padding:14px 16px;border:1px solid #ffffff1b;border-radius:18px;background:#10213a;margin-bottom:14px}
+.energy-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b8c9dc}
+.energy-head strong{color:#fff;font-size:13px}
+.track{height:9px;background:#ffffff18;border-radius:20px;margin-top:10px;overflow:hidden}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#e89a2d,#ffe08b);border-radius:20px;box-shadow:0 0 12px #f8bf50aa;transition:width .25s}
+.level-card{padding:16px;border:1px solid #ffffff1a;border-radius:20px;background:linear-gradient(145deg,#172b48,#101d33);margin-bottom:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between}
+.section-head b{font:700 14px Outfit;letter-spacing:.5px}
+.level-badge{background:#f5b83d1c;color:#ffdb85;border:1px solid #f5c45a44;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:800}
+.level-caption{display:flex;justify-content:space-between;color:#aebfd2;font-size:10px;margin-top:14px}
+.level-caption strong{color:#ffdc8b}
+.level-track{height:7px;background:#ffffff17;border-radius:20px;overflow:hidden;margin-top:7px}
+.level-track .fill{background:linear-gradient(90deg,#e5a12f,#ffe49a)}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#091426ed;border-top:1px solid #ffffff17;backdrop-filter:blur(18px);display:flex;justify-content:center}
+.nav-inner{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav button{border:0;background:transparent;color:#8fa4bd;font:600 9px Manrope;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav button span{font-size:20px}
+.nav button.active{color:#ffda83}
+.nav button.active span{filter:drop-shadow(0 0 8px #ffca57)}
+.toast{position:fixed;z-index:20;top:16px;left:50%;transform:translate(-50%,-140%);background:#f8d27b;color:#172238;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:800;box-shadow:0 8px 25px #0006;transition:transform .3s;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.page{display:none}.page.active{display:block}
+.feature{padding:18px;border:1px solid #ffffff1c;border-radius:18px;background:#132640;margin-top:12px}
+.feature h3{font:700 17px Outfit;margin:0 0 7px}.feature p{font-size:12px;color:#b3c4d7;line-height:1.6;margin:0}
+.action{margin-top:13px;border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#f7c65d,#d98b25);color:#172238;font-weight:800;width:100%}
+@media(min-width:480px){.app{padding-top:25px}.arena{min-height:350px}}
 </style>
 </head>
 <body>
-<h1>🎄 SANTA TAP 🎄</h1>
-<div class="sub">Santa bilan bayram sovg‘alarini yig‘!</div>
-
-<div class="panel">
- <div class="small">SENING BALANSING</div>
- <div class="coins" id="coins">0 🪙</div>
- <div class="stats">
-  <div class="stat">LEVEL<b id="level">1</b></div>
-  <div class="stat">ENERGIYA<b id="energy">1000</b></div>
-  <div class="stat">TAP KUCHI<b id="power">+1</b></div>
+<div class="toast" id="toast">Bonus olindi!</div>
+<main class="app">
+<header class="top">
+ <div class="brand"><div class="brand-mark">🎅</div><div><div class="brand-name">SANTA TAP</div><div class="brand-sub">WINTER KINGDOM</div></div></div>
+ <div class="pill">❄️ SEASON 01</div>
+</header>
+<section id="home" class="page active">
+ <div class="hero"><div class="season">✦ THE MAGIC OF WINTER ✦</div><h1>Santa’s Winter Kingdom</h1><div class="subtitle">Tap, collect and unlock the magic.</div></div>
+ <div class="balance-card">
+  <div class="balance-label">YOUR GOLD BALANCE</div>
+  <div class="balance-line"><span class="coin-icon">🪙</span><span id="coins">0</span></div>
+  <div class="stats">
+   <div class="stat">YOUR LEVEL<strong id="level">1</strong></div>
+   <div class="stat">TAP REWARD<strong id="power">+1</strong></div>
+   <div class="stat">ENERGY<strong id="energy">1000</strong></div>
+  </div>
  </div>
- <div class="bar"><div class="fill" id="energybar"></div></div>
- <div class="santa" id="santa">🎅</div>
- <div class="tap">SANTA'GA BOS — COIN YIG‘!</div>
- <p class="small" id="message">Har bir bosishda coin olasan</p>
-</div>
-
-<div class="panel">
- <h3>⭐ LEVEL PROGRESS</h3>
- <div id="progressText">Keyingi levelga: 100 coin</div>
- <div class="bar"><div class="fill" id="levelbar"></div></div>
- <div class="tabs">
-  <button onclick="daily()">🎁 Kunlik bonus</button>
-  <button onclick="showTasks()">📋 Tasks</button>
-  <button onclick="showBoost()">⚡ Boost</button>
+ <div class="arena" id="arena">
+  <div class="moon">🌙</div><div class="tree left">🎄</div><div class="tree right">🎄</div>
+  <div class="santa-wrap"><div class="santa" id="santa" role="button" aria-label="Tap Santa">🎅</div></div>
+  <div class="snowground"></div>
+  <div class="tap-hint">TAP SANTA TO COLLECT GOLD<span>Each tap spends 1 energy</span></div>
  </div>
- <p class="small" id="extra">Bayram sarguzashti boshlandi!</p>
-</div>
-
+ <div class="energy-card">
+  <div class="energy-head"><span>⚡ ENERGY CHARGE</span><strong><span id="energyText">1000</span> / 1000</strong></div>
+  <div class="track"><div class="fill" id="energybar"></div></div>
+  <div class="energy-head" style="margin-top:8px"><span>Regeneration</span><span>+1 every 5 sec</span></div>
+ </div>
+ <div class="level-card">
+  <div class="section-head"><b>🏆 LEVEL JOURNEY</b><span class="level-badge" id="levelTag">LEVEL 1 / 50</span></div>
+  <div class="level-caption"><span id="progressText">Next level</span><strong id="progressPercent">0%</strong></div>
+  <div class="level-track"><div class="fill" id="levelbar"></div></div>
+ </div>
+</section>
+<section id="boost" class="page">
+ <div class="hero"><div class="season">POWER UP</div><h1>Boost your journey</h1><div class="subtitle">Upgrade your tapping power.</div></div>
+ <div class="feature"><h3>⚡ Turbo Energy</h3><p>Boost shop will be connected in a future update. Your coins remain safe in this demo.</p></div>
+ <div class="feature"><h3>🧤 Golden Gloves</h3><p>Unlock stronger tap rewards as you progress through 50 levels.</p></div>
+</section>
+<section id="tasks" class="page">
+ <div class="hero"><div class="season">DAILY MISSIONS</div><h1>Quest Board</h1><div class="subtitle">Complete missions and earn rewards.</div></div>
+ <div class="feature"><h3>🎁 Daily Gift</h3><p>Collect your daily welcome gift.</p><button class="action" onclick="daily()">CLAIM +100 COINS</button></div>
+ <div class="feature"><h3>❄️ Winter Explorer</h3><p>Keep tapping to make progress. More missions are coming soon.</p></div>
+</section>
+<section id="friends" class="page">
+ <div class="hero"><div class="season">GROW THE KINGDOM</div><h1>Invite friends</h1><div class="subtitle">Bring your friends into the winter world.</div></div>
+ <div class="feature"><h3>👥 Your team</h3><p>Referral rewards will activate after Telegram account integration.</p></div>
+</section>
+<section id="ranking" class="page">
+ <div class="hero"><div class="season">HALL OF FAME</div><h1>Top players</h1><div class="subtitle">The leaderboard is coming soon.</div></div>
+ <div class="feature"><h3>🏆 Global ranking</h3><p>Real player rankings require the secure game server and database.</p></div>
+</section>
+</main>
+<nav class="nav"><div class="nav-inner">
+ <button class="active" data-page="home"><span>🏠</span>HOME</button>
+ <button data-page="boost"><span>⚡</span>BOOST</button>
+ <button data-page="tasks"><span>🎯</span>TASKS</button>
+ <button data-page="friends"><span>👥</span>FRIENDS</button>
+ <button data-page="ranking"><span>🏆</span>RANKING</button>
+</div></nav>
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-
-let coins=Number(localStorage.getItem("santaCoins")||0);
-let total=Number(localStorage.getItem("santaTotal")||0);
-let energy=Number(localStorage.getItem("santaEnergy")||1000);
-let last=Number(localStorage.getItem("santaTime")||Date.now());
-let lastDaily=localStorage.getItem("santaDaily")||"";
-const capacity=1000;
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#091426');tg.setBackgroundColor('#091426')}catch(e){}}
 const thresholds=[0,100,300,600,1000,1500,2200,3000,4000,5200,6600,8200,10000,12000,14500,17500,21000,25000,29500,34500,40000,46000,52500,59500,67000,75000,83500,92500,102000,112000,123000,135000,148000,162000,177000,193000,210000,228000,247000,267000,288000,310000,333000,357000,382000,408000,435000,463000,492000,522000];
-let level=1;
-function getLevel(){let l=1;for(let i=0;i<thresholds.length;i++){if(total>=thresholds[i])l=i+1;}return Math.min(50,l);}
-function save(){localStorage.setItem("santaCoins",coins);localStorage.setItem("santaTotal",total);localStorage.setItem("santaEnergy",energy);localStorage.setItem("santaTime",Date.now());}
-function render(){
- level=getLevel();
- document.getElementById("coins").textContent=coins.toLocaleString()+" 🪙";
- document.getElementById("level").textContent=level;
- document.getElementById("power").textContent="+"+level;
- document.getElementById("energy").textContent=Math.floor(energy);
- document.getElementById("energybar").style.width=(energy/capacity*100)+"%";
- let next=thresholds[level]||thresholds[49];
- let prev=thresholds[level-1]||0;
- document.getElementById("progressText").textContent=level===50?"MAX LEVEL! 🎉":"Keyingi levelga: "+Math.max(0,next-total)+" coin";
- document.getElementById("levelbar").style.width=level===50?"100%":Math.min(100,(total-prev)/(next-prev)*100)+"%";
-}
-function tap(){
- if(energy<1){document.getElementById("message").textContent="Energiya tugadi. Qayta tiklanishini kut!";return;}
- energy-=1;coins+=level;total+=level;
- document.getElementById("message").textContent="+"+level+" coin! 🎉";
- document.getElementById("santa").textContent="🎅✨";
- setTimeout(()=>document.getElementById("santa").textContent="🎅",180);
- save();render();
-}
-document.getElementById("santa").addEventListener("click",tap);
-function regen(){
- let now=Date.now();
- let elapsed=Math.floor((now-last)/5000);
- if(elapsed>0){energy=Math.min(capacity,energy+elapsed);last+=elapsed*5000;save();render();}
-}
-function daily(){
- let today=new Date().toDateString();
- if(lastDaily===today){document.getElementById("extra").textContent="Bugungi bonusni oldingiz!";return;}
- coins+=100;total+=100;lastDaily=today;
- localStorage.setItem("santaDaily",today);save();render();
- document.getElementById("extra").textContent="+100 bonus coin! 🎁";
-}
-function showTasks(){document.getElementById("extra").textContent="Yangi topshiriqlar tez orada!";}
-function showBoost(){document.getElementById("extra").textContent="Boost funksiyasi keyingi yangilanishda!";}
-render();
-regen();
-setInterval(regen,1000);
+let coins=+(localStorage.getItem('santaCoins')||0),total=+(localStorage.getItem('santaTotal')||0),energy=+(localStorage.getItem('santaEnergy')||1000),last=+(localStorage.getItem('santaTime')||Date.now()),dailyStamp=localStorage.getItem('santaDaily')||'';
+const $=id=>document.getElementById(id);
+function lvl(){let l=1;for(let i=0;i<thresholds.length;i++)if(total>=thresholds[i])l=i+1;return Math.min(50,l)}
+function save(){localStorage.setItem('santaCoins',coins);localStorage.setItem('santaTotal',total);localStorage.setItem('santaEnergy',energy);localStorage.setItem('santaTime',last)}
+function render(){let l=lvl(),prev=thresholds[l-1]||0,next=thresholds[l]||thresholds[49],pct=l===50?100:Math.min(100,(total-prev)/(next-prev)*100);$('coins').textContent=coins.toLocaleString();$('level').textContent=l;$('power').textContent='+'+l;$('energy').textContent=Math.floor(energy);$('energyText').textContent=Math.floor(energy);$('energybar').style.width=(energy/1000*100)+'%';$('levelTag').textContent='LEVEL '+l+' / 50';$('progressText').textContent=l===50?'MAX LEVEL REACHED':(next-total).toLocaleString()+' GOLD TO NEXT LEVEL';$('progressPercent').textContent=Math.floor(pct)+'%';$('levelbar').style.width=pct+'%'}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function tap(e){if(energy<1){toast('Energy is recharging ⚡');return}energy--;coins+=lvl();total+=lvl();let el=$('santa');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),250);let r=$('arena').getBoundingClientRect(),x=e?.clientX??r.left+r.width/2,y=e?.clientY??r.top+r.height/2;let f=document.createElement('div');f.className='floatcoin';f.textContent='+'+lvl()+' 🪙';f.style.left=(x-r.left)+'px';f.style.top=(y-r.top)+'px';$('arena').appendChild(f);setTimeout(()=>f.remove(),800);save();render();if(tg?.HapticFeedback)tg.HapticFeedback.impactOccurred('light')}
+$('santa').addEventListener('pointerdown',tap);
+function regen(){let now=Date.now(),n=Math.floor((now-last)/5000);if(n>0){energy=Math.min(1000,energy+n);last+=n*5000;save();render()}}
+setInterval(regen,1000);regen();render();
+function daily(){let d=new Date().toDateString();if(dailyStamp===d){toast('Daily gift already claimed');return}coins+=100;total+=100;dailyStamp=d;localStorage.setItem('santaDaily',d);save();render();toast('+100 GOLD CLAIMED 🎁')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
 </script>
 </body>
 </html>
