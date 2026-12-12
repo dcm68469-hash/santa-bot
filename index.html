@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Tap 🎅</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#64202b,#10152c 75%);color:white;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:22px 16px}
+h1{color:#ffd56a;margin:8px}
+.sub{color:#e6c9a1}
+.panel{max-width:430px;margin:18px auto;background:#ffffff12;border:1px solid #ffffff25;border-radius:22px;padding:18px}
+.coins{font-size:34px;font-weight:bold;color:#ffd56a}
+.stats{display:flex;justify-content:space-around;margin:18px 0}
+.stat{font-size:14px;color:#f5d9c0}
+.stat b{display:block;font-size:21px;color:white;margin-top:5px}
+.santa{font-size:125px;cursor:pointer;display:inline-block;filter:drop-shadow(0 8px 15px #0008);transition:.12s;user-select:none}
+.santa:active{transform:scale(.88) rotate(-8deg)}
+.tap{font-size:13px;color:#ffd56a;margin-top:5px}
+button{border:0;border-radius:13px;padding:13px 18px;background:#bd2737;color:white;font-weight:bold;font-size:15px;margin:5px}
+button:active{transform:scale(.96)}
+.bar{height:12px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:linear-gradient(90deg,#e5a735,#ffe38a);width:100%}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap}
+.tabs button{background:#26304b}
+.small{font-size:13px;color:#c9c9d8}
+</style>
+</head>
+<body>
+<h1>🎄 SANTA TAP 🎄</h1>
+<div class="sub">Santa bilan bayram sovg‘alarini yig‘!</div>
+
+<div class="panel">
+ <div class="small">SENING BALANSING</div>
+ <div class="coins" id="coins">0 🪙</div>
+ <div class="stats">
+  <div class="stat">LEVEL<b id="level">1</b></div>
+  <div class="stat">ENERGIYA<b id="energy">1000</b></div>
+  <div class="stat">TAP KUCHI<b id="power">+1</b></div>
+ </div>
+ <div class="bar"><div class="fill" id="energybar"></div></div>
+ <div class="santa" id="santa">🎅</div>
+ <div class="tap">SANTA'GA BOS — COIN YIG‘!</div>
+ <p class="small" id="message">Har bir bosishda coin olasan</p>
+</div>
+
+<div class="panel">
+ <h3>⭐ LEVEL PROGRESS</h3>
+ <div id="progressText">Keyingi levelga: 100 coin</div>
+ <div class="bar"><div class="fill" id="levelbar"></div></div>
+ <div class="tabs">
+  <button onclick="daily()">🎁 Kunlik bonus</button>
+  <button onclick="showTasks()">📋 Tasks</button>
+  <button onclick="showBoost()">⚡ Boost</button>
+ </div>
+ <p class="small" id="extra">Bayram sarguzashti boshlandi!</p>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+let coins=Number(localStorage.getItem("santaCoins")||0);
+let total=Number(localStorage.getItem("santaTotal")||0);
+let energy=Number(localStorage.getItem("santaEnergy")||1000);
+let last=Number(localStorage.getItem("santaTime")||Date.now());
+let lastDaily=localStorage.getItem("santaDaily")||"";
+const capacity=1000;
+const thresholds=[0,100,300,600,1000,1500,2200,3000,4000,5200,6600,8200,10000,12000,14500,17500,21000,25000,29500,34500,40000,46000,52500,59500,67000,75000,83500,92500,102000,112000,123000,135000,148000,162000,177000,193000,210000,228000,247000,267000,288000,310000,333000,357000,382000,408000,435000,463000,492000,522000];
+let level=1;
+function getLevel(){let l=1;for(let i=0;i<thresholds.length;i++){if(total>=thresholds[i])l=i+1;}return Math.min(50,l);}
+function save(){localStorage.setItem("santaCoins",coins);localStorage.setItem("santaTotal",total);localStorage.setItem("santaEnergy",energy);localStorage.setItem("santaTime",Date.now());}
+function render(){
+ level=getLevel();
+ document.getElementById("coins").textContent=coins.toLocaleString()+" 🪙";
+ document.getElementById("level").textContent=level;
+ document.getElementById("power").textContent="+"+level;
+ document.getElementById("energy").textContent=Math.floor(energy);
+ document.getElementById("energybar").style.width=(energy/capacity*100)+"%";
+ let next=thresholds[level]||thresholds[49];
+ let prev=thresholds[level-1]||0;
+ document.getElementById("progressText").textContent=level===50?"MAX LEVEL! 🎉":"Keyingi levelga: "+Math.max(0,next-total)+" coin";
+ document.getElementById("levelbar").style.width=level===50?"100%":Math.min(100,(total-prev)/(next-prev)*100)+"%";
+}
+function tap(){
+ if(energy<1){document.getElementById("message").textContent="Energiya tugadi. Qayta tiklanishini kut!";return;}
+ energy-=1;coins+=level;total+=level;
+ document.getElementById("message").textContent="+"+level+" coin! 🎉";
+ document.getElementById("santa").textContent="🎅✨";
+ setTimeout(()=>document.getElementById("santa").textContent="🎅",180);
+ save();render();
+}
+document.getElementById("santa").addEventListener("click",tap);
+function regen(){
+ let now=Date.now();
+ let elapsed=Math.floor((now-last)/5000);
+ if(elapsed>0){energy=Math.min(capacity,energy+elapsed);last+=elapsed*5000;save();render();}
+}
+function daily(){
+ let today=new Date().toDateString();
+ if(lastDaily===today){document.getElementById("extra").textContent="Bugungi bonusni oldingiz!";return;}
+ coins+=100;total+=100;lastDaily=today;
+ localStorage.setItem("santaDaily",today);save();render();
+ document.getElementById("extra").textContent="+100 bonus coin! 🎁";
+}
+function showTasks(){document.getElementById("extra").textContent="Yangi topshiriqlar tez orada!";}
+function showBoost(){document.getElementById("extra").textContent="Boost funksiyasi keyingi yangilanishda!";}
+render();
+regen();
+setInterval(regen,1000);
+</script>
+</body>
+</html>
